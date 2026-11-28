@@ -1,5 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
+import smartcareImg from "../assets/smartcare.png";
+import smartcareWelcomeImg from "../assets/smartcare-welcome.png";
+import smartcareStaffImg from "../assets/smartcare-staff.png";
+import hotelImg from "../assets/hotel-reservation.png";
+import masakgramImg from "../assets/masakgram.png";
+import gestureImg from "../assets/gesture.png";
 
 // HOW TO ADD A SCREENSHOT TO A PROJECT CARD
 // 1. Put the image in src/assets (e.g. smartcare.png)
@@ -19,7 +25,13 @@ const Projects = () => {
         "A comprehensive healthcare management system designed to streamline patient appointments, clinic records, and administrative workflows across mobile and web platforms.",
       contributions:
         "Designed user-friendly mobile interfaces in Figma based on HCI principles, developed the Android mobile application, and integrated real-time cloud database authentication and storage.",
-      image: null,
+      // several portrait phone screens: shown side by side, whole, on a tinted background
+      images: [
+        { src: smartcareWelcomeImg, alt: "SmartCare welcome screen where the user chooses patient or clinic staff" },
+        { src: smartcareImg, alt: "SmartCare patient home screen with next appointment, book visit, chat assistant, follow-ups and records" },
+        { src: smartcareStaffImg, alt: "SmartCare staff dashboard with appointments, attendance, patients, follow-ups and clinic rules" },
+      ],
+      imageClass: "bg-gradient-to-br from-sky-100 to-blue-200",
       link: "",
       tech: ["Kotlin", "XML", "Android Studio", "Supabase", "Figma", "GitHub"],
       placeholder: "from-rose-300 to-orange-200",
@@ -33,7 +45,8 @@ const Projects = () => {
         "An automated data-processing pipeline that extracts cooking ingredients and calculates structured nutritional facts directly from cooking video transcripts.",
       contributions:
         "Built a Java-based processing service integrated with a local Large Language Model (LLM) to parse unstructured text into clean JSON records stored in a relational database.",
-      image: null,
+      image: masakgramImg,
+      imageAlt: "MasakGramPrompt batch run screen with model selection, prompting techniques and execution status table",
       link: "",
       tech: ["Java", "Ollama (LLM)", "MySQL", "JSON", "Distributed Computing"],
       placeholder: "from-amber-200 to-rose-200",
@@ -47,7 +60,8 @@ const Projects = () => {
         "A machine learning prototype developed to translate classroom hand gestures into readable text to assist inclusive communication.",
       contributions:
         "Trained and evaluated image classification models using Convolutional Neural Networks (CNN) to recognize distinct hand signs in real time.",
-      image: null,
+      image: gestureImg,
+      imageAlt: "Teachable Machine model trained on four hand-sign classes (Writing, Counting, Reading, Understanding) with live webcam preview",
       link: "",
       tech: ["Python", "Convolutional Neural Networks (CNN)", "Teachable Machine"],
       placeholder: "from-orange-200 to-pink-200",
@@ -60,7 +74,8 @@ const Projects = () => {
       description:
         "Built a console and database-connected reservation system featuring role-based login, automated refund calculations, loyalty tiers, and revenue bar charts using Visual Studio and MariaDB.",
       contributions: "",
-      image: null,
+      image: hotelImg,
+      imageAlt: "Hotel Reservation System console screen for registering a new staff account, with personal details hidden",
       link: "",
       tech: ["C++", "Java", "MySQL / MariaDB", "JDBC", "Visual Studio", "Eclipse"],
       placeholder: "from-rose-200 to-amber-100",
@@ -102,15 +117,28 @@ const Projects = () => {
               viewport={{ once: true }}
               whileHover={{ scale: 1.02 }}
             >
-              {project.image ? (
+              {project.images ? (
+                <div
+                  className={`w-full h-64 flex items-center justify-center gap-3 px-4 py-3 ${project.imageClass || ""}`}
+                >
+                  {project.images.map((img) => (
+                    <img
+                      key={img.alt}
+                      src={img.src}
+                      alt={img.alt}
+                      className="h-full w-auto min-w-0 max-w-[32%] object-contain rounded-xl shadow-md"
+                    />
+                  ))}
+                </div>
+              ) : project.image ? (
                 <img
                   src={project.image}
-                  alt={project.title}
-                  className="w-full h-48 object-cover"
+                  alt={project.imageAlt || project.title}
+                  className={`w-full h-64 ${project.imageClass || "object-cover object-top"}`}
                 />
               ) : (
                 <div
-                  className={`w-full h-48 bg-gradient-to-br ${project.placeholder} flex items-center justify-center px-4`}
+                  className={`w-full h-64 bg-gradient-to-br ${project.placeholder} flex items-center justify-center px-4`}
                   role="img"
                   aria-label={`${project.title} placeholder`}
                 >
