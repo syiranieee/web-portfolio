@@ -6,6 +6,8 @@ import treasureHunt1Img from "../assets/exp-treasure-hunt-1.jpg";
 import treasureHunt2Img from "../assets/exp-treasure-hunt-2.jpg";
 import workshop1Img from "../assets/exp-workshop-1.jpg";
 import workshop2Img from "../assets/exp-workshop-2.jpg";
+import utemLogo from "../assets/logo-utem.png";
+import ktehzaLogo from "../assets/logo-ktehza.png";
 
 const facts = [
   { label: "Program", value: "Bachelor of Computer Science (BITS), FTMK, UTeM" },
@@ -229,8 +231,14 @@ const About = () => {
               variants={fadeUp}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="bg-white border-2 border-stone-900 rounded-xl shadow-md p-6 text-left"
+              className="bg-white border-2 border-stone-900 rounded-xl shadow-md p-6 text-left flex flex-col md:flex-row md:items-start gap-5"
             >
+              <img
+                src={utemLogo}
+                alt="Universiti Teknikal Malaysia Melaka (UTeM) logo"
+                className="h-20 w-auto shrink-0 self-start object-contain"
+              />
+              <div className="flex-1">
               <p className="text-xs uppercase tracking-wide text-rose-600" style={{ fontFamily: "satoshi-bold" }}>
                 Tertiary Education (Current)
               </p>
@@ -257,6 +265,7 @@ const About = () => {
                   </span>
                 ))}
               </div>
+              </div>
             </motion.div>
 
             {/* Pre-university */}
@@ -266,8 +275,14 @@ const About = () => {
               variants={fadeUp}
               transition={{ duration: 0.6, delay: 0.1 }}
               viewport={{ once: true }}
-              className="bg-white border-2 border-stone-900 rounded-xl shadow-md p-6 text-left"
+              className="bg-white border-2 border-stone-900 rounded-xl shadow-md p-6 text-left flex flex-col md:flex-row md:items-start gap-5"
             >
+              <img
+                src={ktehzaLogo}
+                alt="Kolej Tingkatan Enam Haji Zainul Abidin (KTEHZA) logo"
+                className="h-20 w-auto shrink-0 self-start object-contain"
+              />
+              <div className="flex-1">
               <p className="text-xs uppercase tracking-wide text-rose-600" style={{ fontFamily: "satoshi-bold" }}>
                 Pre-University Education
               </p>
@@ -278,12 +293,19 @@ const About = () => {
                 Kolej Tingkatan Enam Haji Zainul Abidin, Penang
               </p>
               <p className="text-sm text-zinc-500 mt-1" style={{ fontFamily: "satoshi-medium" }}>
-                Completed prior to 2024
+                July 2022 – April 2024
               </p>
+              <span
+                className="inline-block bg-rose-200 text-rose-800 px-3 py-1 rounded-full text-xs mt-3"
+                style={{ fontFamily: "satoshi-bold" }}
+              >
+                STPM CGPA: 3.5
+              </span>
               <p className="text-sm text-zinc-600 mt-3" style={{ fontFamily: "satoshi-medium" }}>
-                Built a strong academic foundation in analytical thinking, mathematics,
-                and structured problem-solving prior to pursuing Computer Science at UTeM.
+                Completed the Malaysian Higher School Certificate (STPM), which sharpened my
+                analytical thinking and problem-solving skills and led me to pursue Computer Science at UTeM.
               </p>
+              </div>
             </motion.div>
 
             {/* Credentials */}
