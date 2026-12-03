@@ -1,5 +1,5 @@
 import React from 'react'
-import { FaGithub, FaEnvelope } from 'react-icons/fa'
+import { FaGithub, FaEnvelope, FaLinkedin } from 'react-icons/fa'
 
 const Footer = () => {
   return (
@@ -32,6 +32,9 @@ const Footer = () => {
           <div className="flex space-x-4 text-2xl">
             <a href="https://github.com/syiranieee" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-rose-400 transition">
               <FaGithub />
+            </a>
+            <a href="https://www.linkedin.com/in/wan-nur-insyirah-31731b38a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-rose-400 transition">
+              <FaLinkedin />
             </a>
             <a href="mailto:syirahali18@gmail.com" aria-label="Email" className="hover:text-rose-400 transition">
               <FaEnvelope />

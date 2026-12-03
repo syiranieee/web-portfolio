@@ -2,7 +2,7 @@ import React from "react";
 import myImg from '../assets/profile-home.jpg';
 import { motion } from "framer-motion";
 import { MdEmail, MdSchool, MdLocationOn } from "react-icons/md";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const facts = [
   { label: "Program", value: "Bachelor of Computer Science (BITS), FTMK, UTeM" },
@@ -35,6 +35,7 @@ const contacts = [
   { label: "University Email", value: "b032410553@student.utem.edu.my", href: "mailto:b032410553@student.utem.edu.my", icon: <MdSchool size={30} /> },
   { label: "Location", value: "Penang, Malaysia", icon: <MdLocationOn size={30} /> },
   { label: "GitHub", value: "github.com/syiranieee", href: "https://github.com/syiranieee", external: true, icon: <FaGithub size={30} /> },
+  { label: "LinkedIn", value: "linkedin.com/in/wan-nur-insyirah-31731b38a", href: "https://www.linkedin.com/in/wan-nur-insyirah-31731b38a", external: true, icon: <FaLinkedin size={30} /> },
 ];
 
 const fadeUp = {
@@ -200,7 +201,9 @@ const About = () => {
                 variants={fadeUp}
                 transition={{ duration: 0.6, delay: i * 0.15 }}
                 viewport={{ once: true }}
-                className="bg-orange-100 p-5 rounded-lg shadow text-left flex items-center gap-4"
+                className={`bg-orange-100 p-5 rounded-lg shadow text-left flex items-center gap-4 ${
+                  i === contacts.length - 1 && contacts.length % 2 === 1 ? "sm:col-span-2" : ""
+                }`}
               >
                 <div className="text-rose-500 shrink-0">{c.icon}</div>
                 <div className="min-w-0">

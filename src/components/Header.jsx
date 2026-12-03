@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { MdEmail, MdSchool, MdLocationOn, MdWork } from "react-icons/md"
-import { FaGithub } from "react-icons/fa"
+import { FaGithub, FaLinkedin } from "react-icons/fa"
 import ContactForm from "@/components/ContactForm"
 
 const navMenu = [
@@ -198,6 +198,15 @@ const Header = () => {
                   className="p-2 rounded-full bg-white shadow hover:bg-rose-100 transition-colors"
                 >
                   <FaGithub className="text-rose-500" size={20} />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/wan-nur-insyirah-31731b38a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="p-2 rounded-full bg-white shadow hover:bg-rose-100 transition-colors"
+                >
+                  <FaLinkedin className="text-rose-500" size={20} />
                 </a>
               </div>
             </div>
