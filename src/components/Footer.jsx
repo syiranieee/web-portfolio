@@ -18,9 +18,11 @@ const Footer = () => {
         <div>
           <h3 className="text-lg mb-3" style={{fontFamily: 'satoshi-bold'}}>Quick Links</h3>
           <ul className="space-y-2 text-gray-300" style={{fontFamily: 'satoshi-medium'}}>
-            <li><a href="/about" className="hover:text-rose-400 transition">About</a></li>
-            <li><a href="/skills" className="hover:text-rose-400 transition">Skills</a></li>
-            <li><a href="/projects" className="hover:text-rose-400 transition">Projects</a></li>
+            <li><a href="/#about" className="hover:text-rose-400 transition">About</a></li>
+            <li><a href="/#education" className="hover:text-rose-400 transition">Education</a></li>
+            <li><a href="/#experience" className="hover:text-rose-400 transition">Experience</a></li>
+            <li><a href="/#skills" className="hover:text-rose-400 transition">Skills</a></li>
+            <li><a href="/#projects" className="hover:text-rose-400 transition">Projects</a></li>
           </ul>
         </div>
 

@@ -1,12 +1,12 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import profileImg from '../assets/profile.jpg'
+import profileImg from '../assets/profile-home.jpg'
 import { TypeAnimation } from 'react-type-animation'
 import { FaMobileAlt, FaDatabase } from 'react-icons/fa'
 import { MdStyle } from 'react-icons/md'
 import { motion } from 'framer-motion'
 
-const LandingPage = () => {
+const LandingPage = ({ heroOnly = false }) => {
   return (
     <>
       {/* HERO SECTION */}
@@ -59,7 +59,7 @@ const LandingPage = () => {
 
           <div>
             <Link
-              to="/projects"
+              to="/#projects"
               className="mt-6 inline-block text-rose-500 tracking-wide hover:underline underline-offset-4 decoration-2 transition-all"
               style={{ fontFamily: 'satoshi-bold' }}
             >
@@ -84,7 +84,8 @@ const LandingPage = () => {
         </motion.div>
       </section>
 
-      {/* ABOUT + HIGHLIGHTS */}
+      {/* ABOUT + HIGHLIGHTS (hidden on the one-page layout, where the About section follows) */}
+      {!heroOnly && (
       <section className="bg-white py-16 px-6 md:px-12 lg:px-20 mt-10 mb-10">
         {/* About Me */}
         <motion.div
@@ -127,6 +128,7 @@ const LandingPage = () => {
           ))}
         </div>
       </section>
+      )}
     </>
   )
 }

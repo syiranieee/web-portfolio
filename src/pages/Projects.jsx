@@ -6,6 +6,8 @@ import smartcareStaffImg from "../assets/smartcare-staff.png";
 import hotelImg from "../assets/hotel-reservation.png";
 import masakgramImg from "../assets/masakgram.png";
 import gestureImg from "../assets/gesture.png";
+import tuitionImg from "../assets/tuition-fee.png";
+import networkImg from "../assets/network-lab.png";
 
 // HOW TO ADD A SCREENSHOT TO A PROJECT CARD
 // 1. Put the image in src/assets (e.g. smartcare.png)
@@ -79,6 +81,36 @@ const Projects = () => {
       link: "",
       tech: ["C++", "Java", "MySQL / MariaDB", "JDBC", "Visual Studio", "Eclipse"],
       placeholder: "from-rose-200 to-amber-100",
+    },
+    {
+      title: "PC+ Tuition Management System",
+      shortName: "PC+ Tuition",
+      meta: "Object-Oriented Programming | 2025",
+      subtitle: "Java Swing desktop application for tuition fee administration",
+      description:
+        "A desktop application that helps an administrator manage students and programmes, calculate semester fees with family and lump-sum discounts, record payments by cash, card or online banking, and review revenue in a management report that can be exported to PDF.",
+      contributions: "",
+      image: tuitionImg,
+      imageAlt: "PC+ Tuition admin login screen and admin dashboard with navigation menu, recent payments and quick actions",
+      imageClass: "object-contain bg-rose-50",
+      link: "",
+      tech: ["Java", "Java Swing", "JDBC", "MySQL", "MVC & DAO Pattern", "Eclipse"],
+      placeholder: "from-rose-300 to-amber-200",
+    },
+    {
+      title: "Network Design with Packet Tracer",
+      shortName: "Packet Tracer Lab",
+      meta: "Data Communication & Networking | 2026",
+      subtitle: "DHCP, DNS and web server network simulation",
+      description:
+        "Designed and configured a switched network in Cisco Packet Tracer with a DHCP server, a DNS server and two web servers. PCs received addresses dynamically or by static setup, then were tested with ping and by browsing to internal and public-style domain names. Completed as a two-person lab exercise.",
+      contributions: "",
+      image: networkImg,
+      imageAlt: "Packet Tracer topology with two switches, three PCs, a DHCP server, a DNS server and two web servers",
+      imageClass: "object-contain bg-stone-100",
+      link: "",
+      tech: ["Cisco Packet Tracer", "DHCP", "DNS", "HTTP", "IPv4 Addressing", "Switching"],
+      placeholder: "from-sky-200 to-rose-200",
     },
   ];
 

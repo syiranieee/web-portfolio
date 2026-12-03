@@ -8,9 +8,11 @@ import { FaGithub } from "react-icons/fa"
 import ContactForm from "@/components/ContactForm"
 
 const navMenu = [
-  { href: "/about", label: "About" },
-  { href: "/skills", label: "Skills" },
-  { href: "/projects", label: "Projects" },
+  { id: "about", href: "/#about", label: "About" },
+  { id: "education", href: "/#education", label: "Education" },
+  { id: "experience", href: "/#experience", label: "Experience" },
+  { id: "skills", href: "/#skills", label: "Skills" },
+  { id: "projects", href: "/#projects", label: "Projects" },
 ];
 
 const Header = () => {
@@ -20,14 +22,28 @@ const Header = () => {
   const location = useLocation();
 
   const currentPath = location.pathname;
+  const [activeId, setActiveId] = useState("");
 
+  // Which section is on screen (only meaningful on the one-page home layout).
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
+      if (currentPath !== "/") return;
+      let current = "";
+      for (const link of navMenu) {
+        const el = document.getElementById(link.id);
+        if (el && el.getBoundingClientRect().top <= 140) current = link.id;
+      }
+      setActiveId(current);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [currentPath]);
+
+  // A link is "active" for the section on screen at "/", or by path on the older separate pages.
+  const isActive = (link) =>
+    currentPath === "/" ? activeId === link.id : currentPath === `/${link.id}`;
 
   return (
     <header
@@ -43,6 +59,7 @@ const Header = () => {
         <div className="flex-shrink-0">
           <Link
             to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="text-2xl text-stone-800 hover:text-white transition-colors duration-300"
             style={{ fontFamily: "satoshi-black" }}
           >
@@ -52,7 +69,7 @@ const Header = () => {
 
         {/* Desktop Nav */}
         <nav
-          className="hidden md:flex justify-end px-12 flex-1 space-x-9 text-stone-800 text-base"
+          className="hidden md:flex justify-end px-4 lg:px-12 flex-1 space-x-5 lg:space-x-9 text-stone-800 text-base"
           style={{ fontFamily: "satoshi-medium" }}
         >
           {navMenu.map((link) => (
@@ -60,7 +77,7 @@ const Header = () => {
               to={link.href}
               key={link.href}
               className={`relative group transition-colors duration-300 ${
-                currentPath === link.href
+                isActive(link)
                   ? "text-white"
                   : "hover:text-white"
               }`}
@@ -68,7 +85,7 @@ const Header = () => {
               {link.label}
               <span
                 className={`absolute left-0 bottom-[-4px] h-[2px] bg-stone-800 transition-all duration-300 ${
-                  currentPath === link.href
+                  isActive(link)
                     ? "w-full"
                     : "w-0 group-hover:w-full"
                 }`}
@@ -106,7 +123,7 @@ const Header = () => {
               key={link.href}
               to={link.href}
               className={`block rounded p-2 transition ${
-                currentPath === link.href
+                isActive(link)
                   ? "bg-stone-800 text-white"
                   : "text-stone-800 hover:bg-stone-800 hover:text-white"
               }`}
